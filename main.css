@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css?family=Carrois%20Gothic:700|Carrois%20Gothic:400');
+/*
+--text: #e8f2ee;
+--background: #040706;
+--primary: #accec1;
+--secondary: #3e5369;
+--accent: #6a77a7;
+
+*/
+body {
+  font-family: 'Carrois Gothic';
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+ 
+  color: #e8f2ee;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Carrois Gothic';
+  font-weight: 700;
+}
+
+html {font-size: 100%;} /* 16px */
+
+h1 {font-size: 4.210rem; /* 67.36px */}
+
+h2 {font-size: 3.158rem; /* 50.56px */}
+
+h3 {font-size: 2.369rem; /* 37.92px */}
+
+h4 {font-size: 1.777rem; /* 28.48px */}
+
+h5 {font-size: 1.333rem; /* 21.28px */}
+
+small {font-size: 0.750rem; /* 12px */}
+.logo {
+    width: 205px; 
+    height: auto; 
+    /* Elimina 'justify-self: center;' */
+    /* Añade margen automático a los lados para que ocupe el espacio restante */
+    margin: 0 auto; 
+}
+.left-header{
+width: 25%;
+
+
+}
+.left-header span{
+margin-left: 10px;
+
+
+}
+.right-header span{
+margin-left: 10px;
+
+
+}
+.header-menu {
+  width: 100%;
+  max-width: 1200px; /* Opcional: para que en pantallas gigantes no se separe infinito */
+  margin: 0 auto;    /* Centra el contenedor del header */
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between; /* Distribuye: Izquierda - Centro - Derecha */
+  box-sizing: border-box;
+
+  
+
+}
+.holographic-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+ 
+}
+
+.holographic-card {
+  width: auto;
+  height: auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  transition: all 0.5s ease;
+}
+
+.holographic-card h2 {
+  color: 172 ,206 ,193,;
+  font-size: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.holographic-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    0deg, 
+    transparent, 
+    transparent 30%, 
+    rgba(172 ,206 ,193, 0.247)
+  );
+  transform: rotate(-45deg);
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.holographic-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(172 ,206 ,193, 0.5);
+}
+
+.holographic-card:hover::before {
+  opacity: 1;
+  transform: rotate(-45deg) translateY(100%);
+}
+
+
+
+.hover-underline {
+
+
+  position: relative;
+  display: inline-block;
+}
+
+.hover-underline::after,
+.hover-underline::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, #ff0000, #00ffff);
+  bottom: -5px;
+  left: 0;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease-out;
+}
+
+.hover-underline::before {
+  top: -5px;
+  transform-origin: left;
+}
+
+.hover-underline:hover::after,
+.hover-underline:hover::before {
+  transform: scaleX(1);
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background: #212121; /* Fondo visible y oscuro */
+  padding: 5px;
+  border-radius: 50px;
+  width: 500px; /* Ancho fijo inicial para que siempre se vea el input */
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  border: 1px solid #5f6368; /* Borde sutil para definir el área */
+  margin-bottom: 1em;
+}
+
+/* Cuando el usuario hace clic dentro del contenedor (estado focus) */
+.search-container:focus-within {
+  width: 550px; /* Ancho ligeramente mayor al enfocar */
+  background:  #F0DDBC; /* Cambia a blanco al enfocar para mayor contraste */
+  border-color: #6a77a7; /* Borde azul brillante al enfocar */
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+}
+
+.search-input {
+  border: none;
+  background: none;
+  outline: none;
+padding-left: 9px;
+  width: 100%; /* Siempre visible con el nuevo ancho fijo */
+  color: #e0e0e0; /* Color de texto claro para el fondo oscuro */
+  font-size: 16px;
+}
+/* Color del placeholder cuando el contenedor padre tiene el foco (modo claro) */
+.search-container:focus-within .search-input::placeholder {
+  color: #030303; /* Un gris más oscuro para el fondo blanco */
+}
+.search-container:focus-within .search-input {
+  color: #202124; /* Color de texto oscuro al enfocar */
+}
+
+.search-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  fill: #9aa0a6; /* Color de icono claro para el fondo oscuro */
+}
+
+.search-container:focus-within .search-button {
+  fill: #0f0f0f; /* Color de icono azul al enfocar */
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  overflow: hidden; /* Corta lo que sobra */
+}
+
+.slides {
+  display: flex;
+  overflow-x: scroll; /* Obligatorio para que las anclas funcionen */
+  scroll-behavior: smooth; /* Desplazamiento fluido */
+  scroll-snap-type: x mandatory; /* Ajuste perfecto al soltar */
+  scrollbar-width: none; /* Oculta scroll en Firefox */
+}
+
+/* Oculta scroll en Chrome/Safari */
+.slides::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%; /* Cada slide ocupa el 100% del contenedor */
+  width: 100%;
+  scroll-snap-align: start; /* Alinea el inicio del slide con el contenedor */
+  position: relative;
+ 
+}
+
+.slide img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+   border-radius: 1em;
+   
+}
+.slide img:hover {
+border: #F0DDBC 2px solid;}
+
+/* Controles */
+.controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 15px;
+  box-sizing: border-box;
+  pointer-events: none; /* Evita bloquear clics en la imagen */
+}
+
+.controls a {
+  pointer-events: auto; /* Reactiva el clic solo en la flecha */
+  background: rgba(0,0,0,0.4);
+  color: white;
+  padding: 10px 15px;
+  text-decoration: none;
+  border-radius: 50%;
+  font-weight: bold;
+}
+#carousel-tittle{
+ font-weight: 100;
+ font-size: 2em;
+ color:#F6E6C5;
+ font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+
+}
+
