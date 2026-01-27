@@ -311,13 +311,14 @@ border: #F0DDBC 2px solid;}
 /* 2. Estilo del botón (icono de 3 rayas) */
 .menu-icon-label {
     position: fixed; 
-    top: 60px; /* Ajusta a la altura de tu barra de búsqueda */
+    top: 134px; /* Ajusta a la altura de tu barra de búsqueda */
     left: 20px; /* Posición a la izquierda */
     font-size: 30px;
     cursor: pointer;
-    
+    background-color: #040706;
     color: #e8f2ee;
-    padding: 10px 15px;
+   /* padding: 10px 15px;*/
+   
     border-radius: 5px;
     z-index: 30; /* Asegúrate de que esté muy arriba */
 }
@@ -536,3 +537,368 @@ border: #F0DDBC 2px solid;}
         margin-left: 0;
     }
 }
+/* --- Estilos del Menú de Navegación Principal --- */
+.main-nav {
+    width: 100%;
+    background-color: #040706; /* El mismo fondo que el body */
+    border-top: 1px solid #3e5369; /* Separador sutil */
+    border-bottom: 1px solid #3e5369;
+    padding: 10px 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2em; /* Espacio antes del carrusel/contenido */
+}
+
+.main-nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Para que se ajuste en pantallas más pequeñas */
+}
+
+.main-nav ul li {
+    margin: 0 15px;
+}
+
+.nav-link {
+    color: #accec1; /* Tu color primary para los enlaces */
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+    
+    /* Reutilizamos el efecto hover-underline que ya tienes definido */
+    position: relative; 
+    display: inline-block;
+}
+
+/* El color de la línea del hover-underline usa gradientes, se ve bien con tus colores */
+.nav-link:hover {
+    color: #e8f2ee; /* Color de texto principal al pasar el ratón */
+}
+
+/* Media query básico para hacerlo responsive */
+@media (max-width: 768px) {
+    .main-nav ul li {
+        margin: 5px 10px; /* Reduce márgenes en móvil */
+    }
+    .main-nav {
+        padding: 5px 0;
+    }
+}
+/* --- Sección Productos Destacados --- */
+.featured-products-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 4em auto; /* Centra la sección y da espacio */
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.featured-products-section h2 {
+    text-align: center;
+    margin-bottom: 1.5em;
+    color: #F0DDBC; /* Un color de acento para el título */
+}
+
+.product-grid {
+    display: grid;
+    /* Crea columnas automáticas, mínimo 250px de ancho */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2em; /* Espacio entre las tarjetas */
+    justify-content: center;
+}
+
+.product-card {
+    background-color: #040706; /* Fondo oscuro */
+    border: 1px solid #3e5369;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(172, 206, 193, 0.2); /* Sombra con tu color primario */
+}
+
+.product-img {
+    width: 100%;
+    height: 300px; /* Altura fija para que las tarjetas se vean uniformes */
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin deformarse */
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h3 {
+    margin: 0 0 10px 0;
+    color: #e8f2ee;
+    font-size: 1.2rem;
+}
+
+.product-category {
+    margin: 0 0 15px 0;
+    color: #accec1; /* Color primario para la categoría */
+    font-size: 0.9rem;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e8f2ee;
+    margin: 0 0 20px 0;
+}
+
+.btn-buy {
+    /* El estilo hover-underline ya lo tienes definido y funciona aquí */
+    color: #6a77a7; /* Tu color accent para el botón */
+    text-decoration: none;
+    padding: 10px 15px;
+    /* background-color: #3e5369; /* Fondo de botón opcional */
+    border-radius: 5px;
+    font-weight: 700;
+}
+/* --- Sección Testimonios --- */
+.testimonials-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 4em auto; /* Centra la sección y da espacio */
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.testimonials-section h2 {
+    text-align: center;
+      font-size: 3.158rem; 
+    margin-bottom: 1.5em;
+    color: #F0DDBC; /* Color de acento para el título */
+}
+
+.testimonial-container {
+    display: grid;
+    /* 3 columnas iguales en escritorio, apiladas en móvil si es necesario */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5em; 
+}
+
+.testimonial-card {
+    background-color: #040706; /* Fondo oscuro */
+    border: 1px solid #3e5369;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Empuja el autor hacia abajo */
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #e8f2ee;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.testimonial-author {
+    font-weight: bold;
+    color: #accec1; /* Tu color primary para el autor */
+    text-align: right;
+    margin-top: auto; /* Empuja al final de la tarjeta */
+}
+/* --- Sección Marcas Asociadas --- */
+.brands-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 4em auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.brands-section h2 {
+    margin-bottom: 2em;
+    color: #F0DDBC; /* Color de acento para el título */
+    /* Añade esta línea si quieres que sea grande como tu estilo original */
+    /* font-size: 3.158rem; */
+}
+
+.brands-grid {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los logos salten de línea */
+    justify-content: center; /* Centra los logos horizontalmente */
+    gap: 20px; /* Espacio entre los logos */
+    align-items: center;
+        background-color: #E9D7B7;
+            border: 2px solid #3e5369;
+}
+
+.brand-logo {
+    max-width: 150px; /* Ancho máximo para cada logo */
+    height: auto;
+    /* Opcional: aplica un filtro para que los logos se vean grises y se integren mejor en el fondo oscuro */
+    filter: grayscale(100%) opacity(70%);
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.brand-logo:hover {
+    filter: grayscale(0%) opacity(100%); /* Color completo al pasar el ratón */
+    transform: scale(1.05); /* Un pequeño zoom */
+}
+h2{
+    font-size: 2.158rem;
+
+}
+/* --- Estilos para el contenedor de Carrusel + Login --- */
+.hero-area-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alinea los elementos arriba */
+    width: 100%;
+    max-width: 1200px; /* Ancho máximo similar al resto del contenido */
+    gap: 2em; /* Espacio entre el carrusel y el login */
+    margin: 2em auto; /* Espacio arriba y abajo */
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Ajuste para que el carrusel ocupe menos espacio horizontalmente */
+.carousel-container {
+    flex-basis: 65%; /* El carrusel ocupa el 65% del ancho */
+    max-width: none; /* Elimina el max-width anterior si lo tenía */
+    margin: 0; /* Elimina el margen automático anterior */
+}
+
+//* --- ÁREA PRINCIPAL (CARRUSEL + LOGIN) --- */
+.hero-area-container {
+    display: flex;
+    justify-content: center; /* Centra el grupo completo */
+    align-items: flex-start; /* Alinea los elementos arriba */
+    width: 100%;
+    max-width: 1200px;
+    gap: 2em; /* Espacio entre el carrusel y el login */
+    margin: 2em auto; /* Espacio arriba y abajo */
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Ajuste para que el carrusel ocupe menos espacio horizontalmente */
+.carousel-container {
+    flex-basis: 60%; /* El carrusel ocupa el 60% del ancho */
+    max-width: none; 
+    margin: 0; 
+}
+
+/* --- Estilos para el Recuadro de Login --- */
+.login-box {
+  position: fixed; /* CAMBIO CLAVE */
+    right: 20px;     /* Añade una posición específica */
+    top: 50px;       /* O la posición que prefieras desde arriba */
+    background-color: #040706; /* Fondo oscuro */
+    border: 1px solid #3e5369;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+.login-box h3 {
+    color: #F0DDBC; /* Color de acento */
+    margin-top: 0;
+    text-align: center;
+}
+.login-box p {
+    font-size: 0.9rem;
+    color: #accec1;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.login-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #3e5369;
+    background-color: #040706;
+    color: #e8f2ee;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+.login-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #6a77a7; /* Tu color accent para el botón principal */
+    color: #040706; /* Color de texto oscuro para contraste */
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.login-button:hover { background-color: #accec1; }
+.forgot-password-link, .register-link {
+    font-size: 0.8rem;
+    color: #6a77a7;
+    text-decoration: none;
+    margin-top: 15px;
+    display: block;
+    text-align: center;
+}
+.register-text {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Media Query para móvil: apilar en lugar de poner uno al lado del otro */
+@media (max-width: 768px) {
+    .hero-area-container {
+        flex-direction: column; /* Apila el carrusel y el login verticalmente */
+        align-items: stretch; /* Estira ambos elementos al ancho completo */
+        gap: 1em; /* Reduce el espacio entre ellos */
+    }
+    .carousel-container, .login-box {
+        flex-basis: auto; /* Ocupan su espacio natural */
+    }
+}
+/* --- Ajuste para centrar el Carrusel (Nuevo Contenedor) --- */
+.hero-area-container-solo-carousel {
+    width: 100%;
+    max-width: 900px; /* Vuelve a tu ancho original preferido */
+    margin: 2em auto; /* Centra automáticamente el carrusel */
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* --- Estilos para el Recuadro de Login FIJO (Nuevo) --- */
+.login-box-fixed {
+  position: fixed; /* Esto lo fija al viewport */
+    right: 20px;     /* Distancia desde la derecha */
+    top: 50%;        /* Empieza a la mitad de la pantalla */
+    transform: translateY(-50%); /* Centrado vertical visual */
+    width: 300px;    /* Ancho fijo para que no se expanda */
+    z-index: 10;     /* Asegura que esté por encima de otros contenidos */
+
+    /* Estilos de apariencia de tu diseño */
+    background-color: #040706; 
+    border: 1px solid #3e5369;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+
+/* Media Query para móvil: ocultar el login fijo en pantallas pequeñas */
+@media (max-width: 1024px) {
+    .login-box-fixed {
+        display: none; /* Oculta la caja de login fija en móviles y tablets para no molestar */
+    }
+}
+
+/* NOTA: Mantén los estilos para .login-input, .login-button, etc. que ya tenías definidos. */
+

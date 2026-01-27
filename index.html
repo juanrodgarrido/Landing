@@ -48,6 +48,17 @@
       </div>
       
     </div>
+    <nav class="main-nav">
+    <ul>
+        <li><a href="#guitarras" class="nav-link">Guitarras</a></li>
+        <li><a href="#bajos" class="nav-link">Bajos y Ukuleles</a></li>
+        <li><a href="#baterias" class="nav-link">Baterías y Percusión</a></li>
+        <li><a href="#teclados" class="nav-link">Teclados y Pianos</a></li>
+        <li><a href="#accesorios" class="nav-link">Accesorios y Repuestos</a></li>
+        <li><a href="#ofertas" class="nav-link">🔥 Ofertas</a></li>
+    </ul>
+</nav>
+
     <div class="header-menu-bottom">
 <div class="search-container">
   <input type="text" class="search-input" placeholder="Buscar contenido...">
@@ -62,6 +73,7 @@
       
     </div> 
     <h1 id="carousel-tittle">Bienvenido a DanSic</h1>
+    <div class="hero-area-container">
 <section class="carousel-container">
   <div class="slides">
     <!-- Imagen 1 -->
@@ -101,6 +113,99 @@
     </div>
   </div>
 </section>
+
+</div>
+<!-- Sección de Productos Destacados -->
+<section class="featured-products-section">
+    <h2>Productos Destacados</h2>
+    <div class="product-grid">
+        
+        <!-- Tarjeta de Producto de Ejemplo (Gibson) -->
+        <div class="product-card">
+            <img src="/Resources/download.jfif" alt="Gibson Les Paul Custom 1957" class="product-img">
+            <div class="product-info">
+                <h3>Gibson 1957 LP Custom</h3>
+                <p class="product-category">Guitarras Eléctricas</p>
+                <p class="product-price">€ 4.999,00</p>
+                <a href="#" class="btn-buy hover-underline">Comprar ahora</a>
+            </div>
+        </div>
+
+        <!-- Puedes duplicar la tarjeta (div.product-card) para añadir más productos -->
+         <div class="product-card">
+            <img src="/Resources/61HeKmf6biL._AC_UF894,1000_QL80_.jpg" alt="Otro Instrumento" class="product-img">
+            <div class="product-info">
+                <h3>Batería Acústica XYZ</h3>
+                <p class="product-category">Baterías y Percusión</p>
+                <p class="product-price">€ 850,00</p>
+                <a href="#" class="btn-buy hover-underline">Comprar ahora</a>
+            </div>
+        </div>
+
+         <div class="product-card">
+           <img src="/Resources/uke2.jpg" alt="Ukelele Soprano" class="product-img">
+            <div class="product-info">
+                <h3>Ukelele Soprano Premium</h3>
+                <p class="product-category">Bajos y Ukuleles</p>
+                <p class="product-price">€ 120,00</p>
+                <a href="#" class="btn-buy hover-underline">Comprar ahora</a>
+            </div>
+        </div>
+        
+    </div>
+</section>
+<!-- Sección de Testimonios con Avatares -->
+<section class="testimonials-section">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="testimonial-container">
+        
+        <!-- Testimonio 1 (Juan P.) -->
+        <div class="testimonial-card">
+            <!-- Nuevo: Contenedor para la imagen y el nombre -->
+            <div class="author-header">
+                <img src="https://i.pravatar.cc" alt="Avatar Juan P." class="author-avatar">
+                <p class="testimonial-author">Juan P., Comprador verificado</p>
+            </div>
+            <p class="testimonial-text">"¡Increíble servicio! Compré mi primera guitarra aquí y el asesoramiento fue de primera. Envío rápido y el instrumento llegó perfectamente."</p>
+        </div>
+
+        <!-- Testimonio 2 (Sofía M.) -->
+        <div class="testimonial-card">
+             <div class="author-header">
+                <img src="https://i.pravatar.cc" alt="Avatar Sofía M." class="author-avatar">
+                <p class="testimonial-author">Sofía M., Baterista</p>
+            </div>
+            <p class="testimonial-text">"La mejor tienda online de percusión en la que he comprado. La batería superó mis expectativas y el precio era inmejorable. ¡Volveré!"</p>
+        </div>
+
+        <!-- Testimonio 3 (Carlos R.) -->
+        <div class="testimonial-card">
+             <div class="author-header">
+                <img src="https://i.pravatar.cc" alt="Avatar Carlos R." class="author-avatar">
+                <p class="testimonial-author">Carlos R., Músico amateur</p>
+            </div>
+            <p class="testimonial-text">"DanSic es mi lugar de referencia para accesorios de ukelele. Siempre tienen stock de las mejores marcas. Muy recomendable."</p>
+        </div>
+        
+    </div>
+</section>
+<!-- Sección de Marcas Asociadas -->
+<section class="brands-section">
+    <h2>Trabajamos con las mejores marcas</h2>
+    <div class="brands-grid">
+        <!-- Reemplaza src con las rutas a tus logos locales -->
+        <img src="Resources/fender.png" alt="Logo Fender" class="brand-logo">
+        <img src="Resources/gibson.png" alt="Logo Gibson" class="brand-logo">
+        <img src="https://via.placeholder.com" alt="Logo Yamaha" class="brand-logo">
+        <img src="https://via.placeholder.com" alt="Logo Roland" class="brand-logo">
+        <img src="https://via.placeholder.com" alt="Logo Shure" class="brand-logo">
+        <img src="https://via.placeholder.com" alt="Logo Ibanez" class="brand-logo">
+        <img src="https://via.placeholder.com" alt="Logo Tama" class="brand-logo">
+        <img src="https://via.placeholder.com" alt="Logo Marshall" class="brand-logo">
+    </div>
+</section>
+
+
 <!-- Checkbox oculto: el truco para el toggle sin JS -->
 <input type="checkbox" id="menu-toggle-checkbox" />
 
@@ -117,7 +222,17 @@
     <a href="#">Contacto</a>
     <a href="#">Sobre nosotros</a>
 </div>
-
+   <div class="login-box">
+        <h3>Acceso Clientes</h3>
+        <p>Inicia sesión para ver tus pedidos.</p>
+        <form>
+            <input type="email" placeholder="Correo electrónico" required class="login-input">
+            <input type="password" placeholder="Contraseña" required class="login-input">
+            <button type="submit" class="login-button">Entrar</button>
+        </form>
+        <a href="#" class="forgot-password-link">¿Olvidaste tu contraseña?</a>
+        <p class="register-text">¿No tienes cuenta? <a href="#" class="register-link">Regístrate aquí</a></p>
+    </div>
 <!-- Fondo oscuro (overlay) que se activa al abrir el menú -->
 <div class="overlay-bg-html-css"></div>
 
