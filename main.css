@@ -14,7 +14,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
- 
+ margin:0;
   color: #e8f2ee;
 }
 
@@ -43,10 +43,13 @@ small {font-size: 0.750rem; /* 12px */}
     /* Añade margen automático a los lados para que ocupe el espacio restante */
     margin: 0 auto; 
 }
-.left-header{
+.left-header, .right-header{
 width: 25%;
+  flex-grow: 1;
 
-
+}/* Alinea el texto del lado derecho a la derecha */
+.right-header {
+    text-align: right; 
 }
 .left-header span{
 margin-left: 10px;
@@ -60,7 +63,8 @@ margin-left: 10px;
 }
 .header-menu {
   width: 100%;
-  max-width: 1200px; /* Opcional: para que en pantallas gigantes no se separe infinito */
+   padding: 10px 10px; /* Reducido a 10px para acercarlo a los lados */
+  /* Opcional: para que en pantallas gigantes no se separe infinito  max-width: 1200px; */
   margin: 0 auto;    /* Centra el contenedor del header */
   padding: 10px 20px;
   display: flex;
@@ -71,6 +75,19 @@ margin-left: 10px;
 
   
 
+}
+/* Contenedor central del logo */
+.logo-container {
+    flex-grow: 0; /* Evita que el contenedor del logo crezca */
+    display: flex;
+    justify-content: center; /* Centra el logo perfectamente dentro de su contenedor */
+    align-items: center;
+}
+/* Estilo del logo (ajustado de tu código anterior) */
+#main-logo {
+    width: 205px; 
+    height: auto; 
+    margin: 0; /* Elimina el margin: auto anterior */
 }
 .holographic-container {
   display: flex;
@@ -286,3 +303,236 @@ border: #F0DDBC 2px solid;}
 
 }
 
+/* 1. Oculta el checkbox real */
+#menu-toggle-checkbox {
+    display: none;
+}
+
+/* 2. Estilo del botón (icono de 3 rayas) */
+.menu-icon-label {
+    position: fixed; 
+    top: 60px; /* Ajusta a la altura de tu barra de búsqueda */
+    left: 20px; /* Posición a la izquierda */
+    font-size: 30px;
+    cursor: pointer;
+    
+    color: #e8f2ee;
+    padding: 10px 15px;
+    border-radius: 5px;
+    z-index: 30; /* Asegúrate de que esté muy arriba */
+}
+
+/* 3. Estilo del menú lateral (inicialmente oculto) */
+.side-menu-html-css {
+ height: 100%;
+    width: 0; 
+    position: fixed;
+    z-index: 20; 
+    left: 0; 
+    top: 0; 
+    background-color: #040706; 
+    overflow-x: hidden;
+    transition: 0.5s; 
+    padding-top: 60px; /* Mantén un padding arriba para no chocar con la 'X' */
+    box-shadow: 2px 0 5px rgba(172, 206, 193, 0.2); 
+    box-sizing: border-box; 
+        /* Opcional: Centra visualmente todos los elementos del menú */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Botón de cierre (la X) - Mantenlo dentro del menú */
+.close-btn-html-css {
+    position: absolute;
+    top: 0;
+    right: 25px; /* Lo pones a la derecha dentro del menú lateral */
+    font-size: 36px;
+    cursor: pointer;
+    color: #e8f2ee;
+}
+
+/* 4. Estilo del fondo oscuro (overlay de página) */
+.overlay-bg-html-css {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 15; 
+    display: none; 
+    transition: opacity 0.5s;
+    opacity: 0;
+}
+
+/* 5. EL TRUCO FINAL: Cuando el checkbox está marcado, mostramos los elementos */
+
+/* Esto es lo que activa el menú y el overlay */
+#menu-toggle-checkbox:checked ~ .side-menu-html-css {
+    width: 250px; /* Ancho visible del menú */
+}
+/* Estilos para los enlaces (Modificado) */
+.side-menu-html-css a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 20px;
+    color: #accec1; 
+    display: block; 
+    transition: 0.3s;
+    white-space: normal; 
+    word-wrap: break-word; 
+    
+    /* Añade margen inferior para separarlos verticalmente */
+    margin-bottom: 15px; /* Ajusta este valor para el espaciado deseado */
+}
+/* El efecto hover: cambia el color del texto y añade un fondo */
+.side-menu-html-css a:hover {
+    color: #e8f2ee; /* Tu color de texto (blanco/claro) */
+    background-color: #3e5369; /* Tu color secundario (fondo al pasar el ratón) */
+}
+#menu-toggle-checkbox:checked ~ .overlay-bg-html-css {
+    display: block;
+    opacity: 1;
+}
+
+/* Ocultar el icono de hamburguesa cuando el menú está abierto */
+#menu-toggle-checkbox:checked + .menu-icon-label {
+     /* Puedes ocultarlo con display: none; o moverlo fuera de la vista */
+     /* display: none; */ 
+     left: -100px; /* Lo mueve fuera de la pantalla */
+}
+
+.site-footer {
+    background-color: #040706; /* Tu color de fondo */
+    color: #e8f2ee; /* Tu color de texto principal */
+    padding: 40px 20px 20px;
+    margin-top: 50px; /* Da un espacio desde el contenido principal */
+    font-size: 0.875rem; /* Pequeño como en el ejemplo */
+    width: 100%;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between; /* Distribuye las columnas uniformemente */
+    /* Mismo ancho máximo que tu header-menu max-width: 1200px;  */
+    margin: 0 auto;
+    padding: 0 10px; /* Reducido a 10px para acercarlo a los lados */
+    flex-wrap: wrap; /* Permite que las columnas bajen en móvil */
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px; /* Ancho mínimo para columnas en pantallas pequeñas */
+    margin-bottom: 20px;
+}
+
+.footer-column h4 {
+    color: #accec1; /* Tu color primario para los títulos */
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li a {
+    color: #e8f2ee; /* Color de los enlaces */
+    text-decoration: none;
+    display: block;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: #accec1; /* Efecto hover con tu color primario */
+    text-decoration: underline;
+}
+
+.footer-right-section {
+    text-align: right; /* Alinea los elementos de la derecha a la derecha */
+}
+
+/* Estilos para los iconos circulares */
+.social-icons a.icon-link {
+    display: inline-flex; /* Usa inline-flex para centrado fácil */
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    width: 30px;
+    height: 30px;
+    background-color: #e8f2ee; 
+    color: #040706; /* El color de tu fondo */
+    border-radius: 50%; 
+    margin: 0 5px;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+/* Estilos para los botones de descarga de apps (similares a los de la imagen) */
+.app-btn {
+    display: block;
+    background-color: #e8f2ee;
+    color: #040706;
+    padding: 8px 15px;
+    margin-top: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-left: auto; /* Alinea a la derecha dentro de la columna */
+    max-width: 150px;
+}
+/* Estilos para los botones de descarga de apps */
+.app-btn-img {
+    display: flex; /* Usa flexbox para alinear el icono y el texto */
+    align-items: center; /* Centra verticalmente el icono y el texto */
+    justify-content: center; /* Centra horizontalmente el contenido del botón */
+    background-color: #e8f2ee;
+    color: #040706;
+    padding: 8px 15px;
+    margin-top: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-left: auto; 
+    max-width: 170px; /* Ajusta este ancho para que no se corte el texto */
+}
+/* Añade un pequeño margen entre el icono y el texto en los botones de apps */
+.app-btn-img i {
+    margin-right: 8px; 
+}
+.app-btn:hover {
+    background-color: #accec1;
+}
+.app-downloads img {
+    max-width: 150px; /* Tamaño de los botones de descarga */
+    margin-top: 10px;
+    display: block;
+    margin-left: auto; /* Alinea los botones a la derecha */
+}
+
+/* Nuevo estilo para el texto de copyright dentro de la columna */
+.footer-bottom-inline {
+    /* Elimina max-width y margin:auto que usabas antes */
+    width: 100%; /* Ocupa todo el ancho de la columna */
+    text-align: right; /* Alinea el texto a la derecha, como en tu diseño */
+    border-top: 1px solid #3e5369; /* Mantiene la línea separadora */
+    padding-top: 15px;
+    margin-top: 20px; /* Espacio entre los botones y el texto */
+    font-size: 0.75rem;
+}
+
+/* Media query básico para que se vea bien en móviles */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+    }
+
+    .footer-right-section {
+        text-align: left; /* Alinea la sección derecha a la izquierda en móvil */
+    }
+    
+    .app-downloads img {
+        margin-left: 0;
+    }
+}

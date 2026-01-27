@@ -6,6 +6,8 @@
     <title>Main</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+  <!-- ENLACE NECESARIO PARA FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="main.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
@@ -32,11 +34,12 @@
        <a href="index.html"><span class="hover-underline">Contacto</span></a>
         <a href="index.html"><span class="hover-underline">Sobre nosotros</span></a>
       </div>
-
-      <div class="logo-box holographic-container">
+ <div class="logo-container holographic-container">
+      <div id="main-logo" class="logo-box holographic-container">
         <a class="holographic-card" href="index.html">
           <img src="./Resources/logoL.png" class="logo"/>
         </a>
+      </div>
       </div>
       <div class="right-header">
        <a href="index.html"><span class="hover-underline">Garantia de 5 años</span></a>
@@ -98,7 +101,80 @@
     </div>
   </div>
 </section>
+<!-- Checkbox oculto: el truco para el toggle sin JS -->
+<input type="checkbox" id="menu-toggle-checkbox" />
 
+<!-- Etiqueta (Label) que actúa como el botón visible (el icono de 3 rayas) -->
+<label for="menu-toggle-checkbox" class="menu-icon-label">
+    &#9776; <!-- Icono de hamburguesa -->
+</label>
+
+<!-- Menú Overlay Lateral -->
+<div class="side-menu-html-css">
+    <label for="menu-toggle-checkbox" class="close-btn-html-css">&times;</label>
+    <a href="#">Inicio</a>
+    <a href="#">Servicios</a>
+    <a href="#">Contacto</a>
+    <a href="#">Sobre nosotros</a>
+</div>
+
+<!-- Fondo oscuro (overlay) que se activa al abrir el menú -->
+<div class="overlay-bg-html-css"></div>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <!-- Columna 1: Enlaces de Información/Legales -->
+        <!-- ... (código de la columna 1 sin cambios) ... -->
+        <div class="footer-column">
+            <h4>Información</h4>
+            <ul>
+                <li><a href="#">Condiciones Generales/Pie de imprenta</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Ajustes de privacidad</a></li>
+                <li><a href="#">Derecho de desistimiento</a></li>
+                <li><a href="#">Hacer/completar pedido</a></li>
+                <li><a href="#">Derechos de garantía</a></li>
+                <li><a href="#">Declaración de accesibilidad</a></li>
+            </ul>
+        </div>
+
+        <!-- Columna 2: Enlaces Corporativos -->
+        <!-- ... (código de la columna 2 sin cambios) ... -->
+        <div class="footer-column">
+             <h4>Sobre Dansic</h4>
+            <ul>
+                <li><a href="#">Sobre nosotros</a></li>
+                <li><a href="#">Empleo</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Clasificados</a></li>
+                <li><a href="#">Sistema de alertas</a></li>
+            </ul>
+        </div>
+
+        <!-- Columna 3: Redes Sociales y Apps (¡EL CAMBIO ESTÁ AQUÍ!) -->
+        <div class="footer-column footer-right-section">
+            <div class="social-icons">
+                <a href="#" class="icon-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="icon-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="icon-link"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="icon-link"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="app-downloads">
+                <a href="#" class="app-btn-img"><i class="fab fa-app-store-ios"></i> App Store</a>
+                <a href="#" class="app-btn-img"><i class="fab fa-google-play"></i> Google Play</a>
+            </div>
+
+            <!-- *** AHORA EL BLOQUE ESTÁ DENTRO DE LA COLUMNA 3 *** -->
+            <div class="footer-bottom-inline">
+                <p>&copy; 2026 Dansic. | Thomann GmbH</p>
+                <p>Dansic loves you, because you rock!.</p>
+            </div>
+
+        </div>
+    </div>
+    <!-- *** EL BLOQUE footer-bottom YA NO ESTÁ AQUÍ *** -->
+</footer>
 
   </body>
 </html>
